@@ -1,0 +1,17 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  dylib:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install ldid xz && git clone --recursive https://github.com/theos/theos.git $HOME/theos
+      - env: { THEOS: "/Users/runner/theos" }
+        run: |
+          make
+          mkdir -p out
+          cp .theos/obj/arm64/MLSkin.dylib out/
+          strip -x out/MLSkin.dylib
+          ldid -S out/MLSkin.dylib
+      - uses: actions/upload-artifact@v4
+        with: { name: MLSkin, path: out/MLSkin.dylib }
