@@ -2,7 +2,7 @@ name: build
 on: [push, workflow_dispatch]
 jobs:
   dylib:
-    runs-on: macos-14
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
       - run: brew install ldid xz && git clone --recursive https://github.com/theos/theos.git $HOME/theos
